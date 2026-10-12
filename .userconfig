@@ -22,12 +22,22 @@ function tomp4()
 {
     if [[ -z $1 ]]; then
         echo "Input is empty"
-        exit 1
+        return 1
     fi
     if [[ -z $2 ]]; then
         echo "Output is empty"
-        exit 1
+        return 1
     fi
     ffmpeg  -i ${1} -c:v libx264 -pix_fmt yuv420p ${2}
 }
+
+function add_path()
+{
+    if [[ -z $1 ]]; then
+        echo "Path is empty"
+        return 1
+    fi
+    echo "export PATH=\"${1}:\$PATH\"" >> ~/.userconfig
+}
+
 export FZF_DEFAULT_OPTS='--extended --scheme=path --reverse --height=100% --tabstop=4'
