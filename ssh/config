@@ -9,3 +9,10 @@ HostName github.com
 IdentityFile ~/.ssh/<filename>
 User git
 IdentitiesOnly yes
+
+Host <host>
+    HostName <host>
+    Port <port>
+    User <user>
+    IdentityFile ~/.ssh/<filename>
+    IdentitiesOnly yes
